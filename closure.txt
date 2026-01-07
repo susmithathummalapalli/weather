@@ -1,0 +1,23 @@
+function outer(){
+    let count=0;
+    return function inner(){
+        count++;
+        console.log(count);
+    };
+}
+const counter = outer();
+counter();
+counter();
+function secretHolder() {
+    let secret = "hidden";
+    return {
+        getSecret: () => secret,
+        setSecret: (val) => { secret = val; }
+    };
+}
+
+const x = secretHolder();
+console.log(x.getSecret());   // hidden
+x.setSecret("new secret");
+console.log(x.getSecret());   // new secret
+

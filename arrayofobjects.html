@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Users</title>
+    <style>
+        #main{
+            background: darkolivegreen;
+            color: lightblue;
+            padding: 10px;
+        }
+        .subDiv{
+            display: flex;
+            flex-wrap: wrap;
+            background: lightgoldenrodyellow;
+            color: darkolivegreen;
+            gap: 10px;
+            padding: 10px;
+        }
+        .flexContainer{
+            min-height: 10px;
+            min-width: 10px;
+            background: darkmagenta;
+            color: lightblue;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="main"></div>
+
+<script>
+    const fetchData = async () => {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        const data = await res.json();
+
+        const subDiv = document.createElement("div");
+        subDiv.setAttribute("class", "subDiv");
+
+        const main = document.getElementById("main");
+
+        data.forEach((user) => {
+            subDiv.innerHTML += `
+                <div class="flexContainer">
+                    <p>${user.name}</p>
+                </div>
+            `;
+        });
+
+        main.appendChild(subDiv);
+    };
+
+    fetchData(); // ✅ function call
+</script>
+
+</body>
+</html>
